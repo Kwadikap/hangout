@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code: commit agents/commands, but not personal settings
+.claude/settings.local.json
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Raw downloaded asset packs (large). Optimized files in apps/client/public/assets are committed
+assets-src/**/*.zip
+assets-src/**/raw/
+
+# Reference project leftovers
+reference/psu-vr/node_modules/
+reference/psu-vr/dist/
+reference/psu-vr/public/draco/
+reference/psu-vr/public/media/
