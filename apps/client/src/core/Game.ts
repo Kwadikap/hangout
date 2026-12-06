@@ -28,6 +28,7 @@ export class Game {
   frameCount = 0;
 
   private lastTimeMs: number | null = null;
+  private readonly frameEndListeners = new Set<() => void>();
   private readonly onResize = (): void => {
     this.resize();
   };
@@ -77,6 +78,14 @@ export class Game {
     // 8. render
     this.cube.render(alpha);
     this.renderer.render(this.scene, this.camera);
+
+    for (const listener of this.frameEndListeners) listener();
+  }
+
+  /** Run `listener` after every rendered frame (debug overlays, stats). Returns an unsubscribe. */
+  onFrameEnd(listener: () => void): () => void {
+    this.frameEndListeners.add(listener);
+    return () => this.frameEndListeners.delete(listener);
   }
 
   private resize(): void {
@@ -90,6 +99,7 @@ export class Game {
   dispose(): void {
     this.renderer.setAnimationLoop(null);
     window.removeEventListener('resize', this.onResize);
+    this.frameEndListeners.clear();
     this.cube.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();

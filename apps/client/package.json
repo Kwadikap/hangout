@@ -17,6 +17,8 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "lil-gui": "^0.21.0",
+    "stats-gl": "^4.2.3",
     "vite": "^8.4.1"
   }
 }
