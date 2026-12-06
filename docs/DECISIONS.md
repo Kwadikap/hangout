@@ -45,3 +45,19 @@ The Colyseus server runs as a separate Node process (`tsx watch` in dev), not in
 ## 2026-12-06: Install libraries only in the phase that needs them
 
 Rapier (Phase 1) and React (Phase 2 join screen) are not installed in Phase 0. This keeps Phase 0 limited to its scope and avoids unused dependencies.
+
+## 2026-12-06: Use `@colyseus/core` directly, not the `colyseus` meta-package
+
+The `colyseus` meta-package declares `@colyseus/uwebsockets-transport` as a required peer, which depends on `uWebSockets.js` from a **git URL**. pnpm 12's supply-chain policy (`blockExoticSubdeps`) rejects that, and we keep the policy on. We use `@colyseus/core` + `@colyseus/ws-transport` + `@colyseus/tools` instead; same APIs (`defineServer`, `defineRoom`, `Room`, `validate`, `listen`).
+
+## 2026-12-06: pnpm build-script allowlist
+
+pnpm 12 blocks dependency lifecycle scripts by default. `pnpm-workspace.yaml` `allowBuilds`: `esbuild: true` (needed by tsx/Vite), `msgpackr-extract: false` (optional native speed-up; msgpackr falls back to pure JS). Approve new entries deliberately.
+
+## 2026-12-06: Join options validated in `onAuth`
+
+`WorldRoom.onAuth` parses `JoinOptions` (zod, from `@hangout/shared`) and throws `ServerError(AUTH_FAILED)` on failure, so invalid clients never get a seat. The parsed value becomes `client.auth`.
+
+## 2026-12-06: Debug layer only in dev builds
+
+`debug/installDebug.ts` (stats-gl, lil-gui, `window.__game`) is loaded with a dynamic `import()` inside `if (import.meta.env.DEV)`. Vite drops it from production builds (verified by grepping `dist/`). Playwright runs against the Vite dev server so the hooks are available.

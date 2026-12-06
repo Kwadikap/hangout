@@ -15,3 +15,16 @@ These files turn Claude Code into a structured game-dev team for your project.
 **Quick start:** follow section 0 of `docs/PROMPTS.md`, then paste the kickoff prompt from section 1.
 
 Claude Code creates `docs/PROGRESS.md` and `docs/DECISIONS.md` during Phase 0.
+
+## Development
+
+Requires Node 22 (`nvm use`) and pnpm (pinned via `packageManager`; `corepack enable pnpm`).
+
+```
+pnpm install
+pnpm dev            # server on :2567 + client on :5173
+pnpm test           # unit + room tests (Vitest)
+pnpm test:e2e       # Playwright (starts both apps itself; first run: pnpm exec playwright install chromium)
+pnpm lint && pnpm typecheck
+pnpm format         # Prettier
+```
